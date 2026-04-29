@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EcoTrip | Simulador de impacto ambiental</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">ET</span>
+          <span>EcoTrip</span>
+        </div>
+        <h1 id="app-title">Simulador de impacto ambiental para viagens</h1>
+        <p>
+          Calcule emissões aproximadas de CO2e por transporte, hospedagem e passageiros.
+        </p>
+        <div class="impact-strip" aria-label="Indicadores do simulador">
+          <span>CO2e</span>
+          <span>Comparativos</span>
+          <span>Rotas melhores</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Calculadora EcoTrip">
+        <form id="trip-form" class="calculator" autocomplete="off">
+          <div class="form-grid">
+            <label>
+              Distancia por trecho (km)
+              <input id="distanceKm" name="distanceKm" type="number" min="1" step="1" value="320" required />
+            </label>
+
+            <label>
+              Passageiros
+              <input id="passengers" name="passengers" type="number" min="1" step="1" value="2" required />
+            </label>
+
+            <label>
+              Transporte
+              <select id="transport" name="transport">
+                <option value="bus">Onibus</option>
+                <option value="train">Trem</option>
+                <option value="plane">Aviao</option>
+                <option value="car_gasoline">Carro a gasolina</option>
+                <option value="car_electric">Carro eletrico</option>
+                <option value="bike">Bicicleta</option>
+              </select>
+            </label>
+
+            <label>
+              Hospedagem
+              <select id="accommodation" name="accommodation">
+                <option value="none">Sem hospedagem</option>
+                <option value="camping">Camping</option>
+                <option value="hostel">Hostel</option>
+                <option value="hotel_standard">Hotel padrao</option>
+                <option value="hotel_luxury">Hotel luxo</option>
+              </select>
+            </label>
+
+            <label>
+              Noites
+              <input id="accommodationNights" name="accommodationNights" type="number" min="0" step="1" value="2" />
+            </label>
+
+            <label class="toggle-row">
+              <input id="roundTrip" name="roundTrip" type="checkbox" checked />
+              <span>Viagem de ida e volta</span>
+            </label>
+          </div>
+
+          <button class="primary-action" type="submit">Calcular impacto</button>
+        </form>
+
+        <section class="results" aria-live="polite">
+          <div class="result-card main-result">
+            <span class="eyebrow">Impacto estimado</span>
+            <strong id="totalEmissions">-- kg</strong>
+            <span>CO2e por pessoa</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="result-card">
+              <span>Transporte</span>
+              <strong id="transportEmissions">-- kg</strong>
+            </div>
+            <div class="result-card">
+              <span>Hospedagem</span>
+              <strong id="accommodationEmissions">-- kg</strong>
+            </div>
+            <div class="result-card">
+              <span>Arvores/ano</span>
+              <strong id="treesEquivalent">--</strong>
+            </div>
+          </div>
+
+          <div class="comparison-panel">
+            <div class="panel-heading">
+              <h2>Comparar transportes</h2>
+              <span id="distanceSummary">-- km</span>
+            </div>
+            <div id="alternatives" class="bars"></div>
+          </div>
+
+          <div class="tips-panel">
+            <h2>Recomendacoes</h2>
+            <ul id="recommendations"></ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
